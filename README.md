@@ -28,7 +28,7 @@ The app has two parts: a **FastAPI server** (`server/`) that holds the trained m
 
 * **Locally** (the required way): the server at `http://127.0.0.1:8000` (API docs at `/docs`) and the client at
   `http://localhost:8501`. Section 4 says how.
-* **Online:** client on Streamlit Community Cloud at _[address to add]_, server on Render at _[address to add]_. The
+* **Online:** client on Streamlit Community Cloud at <https://sounds-off.streamlit.app/>, server on Render at <https://sounds-off-server.onrender.com> (try `/health`). The
   free Render server sleeps when nobody uses it, so the first check after a quiet spell can take about a minute.
 
 ## 3. What is in the repository
