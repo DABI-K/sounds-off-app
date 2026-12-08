@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import requests
 
-TIMEOUT_S = 60
+TIMEOUT_S = 90          # a free Render server can take about a minute to wake up
 
 
 class ServerError(Exception):

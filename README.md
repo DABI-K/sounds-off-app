@@ -26,8 +26,10 @@ The app has two parts: a **FastAPI server** (`server/`) that holds the trained m
 
 ## 2. Where it runs
 
-Locally, on your own computer: the server at `http://127.0.0.1:8000` (its API docs at `/docs`) and the client at
-`http://localhost:8501`. It is not deployed.
+* **Locally** (the required way): the server at `http://127.0.0.1:8000` (API docs at `/docs`) and the client at
+  `http://localhost:8501`. Section 4 says how.
+* **Online:** client on Streamlit Community Cloud at _[address to add]_, server on Render at _[address to add]_. The
+  free Render server sleeps when nobody uses it, so the first check after a quiet spell can take about a minute.
 
 ## 3. What is in the repository
 
@@ -78,6 +80,13 @@ Open the address Streamlit prints. The sidebar shows whether the client can reac
 * Optional, for us only: `SSOFF_REAL_AUDIO=<ML-Project>/data/raw streamlit run client/app.py` lets the client play our
   real test recordings, which are not in this repository.
 
+### Deploying it (optional)
+
+1. **Server on Render:** New > Blueprint, pick this repository. `render.yaml` builds `server/Dockerfile` (which
+   includes ffmpeg) as a free web service. Its address ends in `.onrender.com`; `/health` should answer.
+2. **Client on Streamlit Community Cloud:** New app, this repository, branch `main`, main file `client/app.py`,
+   Python 3.12. Under Advanced settings > Secrets add `SSOFF_SERVER = "https://<your-render-address>"`.
+
 ## 5. Limits
 
 * **It was trained only on synthetic defects.** On held-out synthetic clips it scores 0.78 macro-F1; on 121 real
@@ -89,6 +98,8 @@ Open the address Streamlit prints. The sidebar shows whether the client can reac
   noise clips, often several takes in one place.
 * **One label per recording.** A recording with two problems gets one answer, and the model only listens to the 3
   seconds with the most talking.
+* **The online server is a free Render instance:** it sleeps after about 15 minutes idle and has little memory, so it
+  is slow to wake and not meant for many users at once.
 * **Probabilities come from Platt scaling on synthetic data.** They are not calibrated for real audio; the app shows the
   real-recording hit rate next to them for that reason.
 * The gap chart shows the mean over 10 seeds from the ML project; the app's own model is the seed-0 SVM, measured
