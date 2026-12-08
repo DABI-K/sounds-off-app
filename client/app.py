@@ -122,8 +122,12 @@ with tab_check:
             trusted = conf >= 0.8 and (rw["label_precision"] is None or rw["label_precision"] >= 0.5)
             st.markdown(f"### {'Most likely' if trusted else 'Possibly'}: **{LABEL[p]}**")
             st.markdown(f"**What it heard:** {HEARD[p]}")
-            st.markdown(f"**What to do:** {FIX[p]}" if trusted else
-                        f"**What to do:** listen to it first. If you hear it too: {FIX[p][0].lower() + FIX[p][1:]}")
+            if trusted:
+                st.markdown(f"**What to do:** {FIX[p]}")
+            elif p == "clean":
+                st.markdown("**What to do:** listen to it first. The model leans towards clean but is not sure.")
+            else:
+                st.markdown(f"**What to do:** listen to it first. If you hear it too: {FIX[p][0].lower() + FIX[p][1:]}")
             if r["note"]:
                 st.warning(r["note"], icon="⚠️")
         with right:
