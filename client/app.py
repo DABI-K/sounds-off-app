@@ -133,16 +133,17 @@ with tab_check:
         with right:
             st.markdown("#### How sure is it?")
             c1, c2, c3 = st.columns(3)
-            c1.metric("Model's confidence", f"{conf:.0%}")
-            c2.metric("Right at this confidence", pct(rw["band_accuracy"]),
+            c1.metric("Model says", f"{conf:.0%}")
+            c2.metric("Real: same level", pct(rw["band_accuracy"]),
                       help=f"Of our real test recordings where the model was {rw['confidence_band']} confident, "
                            f"this share was labelled correctly (n = {rw['band_n']}).")
-            c3.metric(f"Right when it says {p}", pct(rw["label_precision"]),
+            c3.metric(f"Real: '{p}'", pct(rw["label_precision"]),
                       help=f"Of our real test recordings the model called {LABEL[p].lower()}, this share really "
                            f"were (n = {rw['label_n']}).")
-            st.caption("The last two numbers come from 121 real phone recordings the model never trained on. It "
-                       "learned only from synthetic defects, so its own confidence can be higher than its real "
-                       "accuracy: go by the lower of the two real-world numbers.")
+            st.caption(f"**Model says:** its own confidence. **Real: same level:** how often answers this confident "
+                       f"were right on our 121 real recordings. **Real: '{p}':** how often a '{p}' answer was right "
+                       "there. The model learned only from synthetic defects, so go by the lower of the two real "
+                       "numbers.")
         st.altair_chart(charts.probabilities(r["probabilities"]), width="stretch")
         second = sorted(r["probabilities"].items(), key=lambda kv: -kv[1])[1]
         describe(f"Bar chart of the model's probability for each of the five classes. {LABEL[p]} is highest at "
