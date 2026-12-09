@@ -26,7 +26,7 @@ it still lands near 4, inside the 3 to 5 minute limit.
 
 **0:00 to 0:25. The problem**
 
-**[Jinyi: app open on "Check a recording", scrolled to the top.]**
+**[Jinyi: app open on "Check a recording", scrolled to the top.]**                                                        打开第一个页面，滑倒最上面
 
 > If you edit podcasts or videos, you know these four problems: wind on the mic, electrical hum, clipping, and
 > background noise. Each needs a different fix, and today you find out which one by listening. Something Sounds Off
@@ -36,20 +36,20 @@ it still lands near 4, inside the 3 to 5 minute limit.
 
 > Say a guest sends us this voice memo, and it sounds harsh. Let's check it.
 
-**[Jinyi: Upload a file > the main clip (or the backup). Play two seconds, then press Check this recording.]**
+**[Jinyi: Upload a file > the main clip (or the backup). Play two seconds, then press Check this recording.]**             加载clipping的文件（在桌面），然后播放两秒，然后check
 
 > Most likely clipping: the loud parts are cut flat. And it tells us the fix: run a de-clipper, and next time turn
 > the gain down. Now, how sure is it? The model says 100%. The next two numbers come from our own real recordings:
 > answers this confident were right 88% of the time, and every clipping answer was right.
 
-**[Jinyi: scroll slowly past the probability bars, the spectrogram and the map.]**
+**[Jinyi: scroll slowly past the probability bars, the spectrogram and the map.]**                                              慢慢下滑
 
 > Below, you can see the three seconds it listened to, and where this clip sits among everything it has heard.
 > Right in the clipping cloud.
 
 **1:25 to 2:05. When the model is wrong, the app says so**
 
-**[Jinyi: scroll back up. Upload a file > the honesty clip (clean_A_phone_02.wav) > Check this recording.]**
+**[Jinyi: scroll back up. Upload a file > the honesty clip (clean_A_phone_02.wav) > Check this recording.]**              然后上滑到顶部，重新上传clean的文件，直接check
 
 > This one is actually clean. The model is 93% sure it's background noise, and it's wrong. But look: the app says
 > "Possibly", shows that noise answers were right only 31% of the time, and tells us to listen first. It never hides
@@ -58,7 +58,7 @@ it still lands near 4, inside the 3 to 5 minute limit.
 **2:05 to 2:40. How we know**
 
 **[Jinyi: click "How we measured these numbers". It opens How well it works. Scroll to the confidence chart as
-Eungdap says "this chart".]**
+Eungdap says "this chart".]**                                                                                       点 howsure isit的下面   然后划到confidence chart
 
 > After our mid-term feedback, every number links to the tab that explains it. On fake test clips the model scores
 > 0.78; on real recordings, 0.48. But this chart is the takeaway: when it's 80% sure or more, it was right 88% of the
@@ -66,7 +66,7 @@ Eungdap says "this chart".]**
 
 **2:40 to 3:00. The recommendation**
 
-**[Jinyi: click "Try it on your own recording" at the bottom to return to the first tab.]**
+**[Jinyi: click "Try it on your own recording" at the bottom to return to the first tab.]**                         划到第二个页面的底下，然后点 try it on oneonw
 
 > So for your team: use it today to catch clipping, and as a quick flag for which recordings to listen to. Next, we'd
 > add a little real audio to training to fix its biggest mistakes. Try it at sounds-off dot streamlit dot app.
