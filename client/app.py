@@ -334,7 +334,7 @@ right on real recordings.
 **Data.** Clean speech and wind and noise recordings from Freesound (Creative Commons), with defects mixed in by
 script; real test recordings made by the two of us on our phones.
 
-**Built by** Eungdap Kim and teammate, for DATS 6401 (Visualization of Complex Data) and CSCI 6364 (Machine Learning)
+**Built by** Eungdap Kim and Jinyi Zhou, for DATS 6401 (Visualization of Complex Data) and CSCI 6364 (Machine Learning)
 at George Washington University, Fall 2026.
 """)
     link("Check a recording now", "check", "🎧")
