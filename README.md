@@ -18,13 +18,12 @@ recordings it is right about half the time, so every answer comes with:
 * the spectrogram of the 3 seconds the model listened to, and where the clip sits on a 2-D map of the training and
   real clips.
 
-Two more pages show how well the model works on real recordings (synthetic-to-real gap, confusion matrix,
-confidence-vs-accuracy chart, feature importance) and where it fails (its most confident mistakes). An About page
+Two more tabs show how well the model works on real recordings (synthetic-to-real gap, confusion matrix,
+confidence-vs-accuracy chart, feature importance) and where it fails (its most confident mistakes). An About tab
 explains the app and the technical words it uses.
 
-After the mid-term feedback, the four tabs became four pages with a menu at the top, so a link can take you to the
-page behind a number: "How we measured these numbers" under the result, "Why real recordings land in the wrong
-cloud" next to the clip map, and links back from each page. Every page now has a short plain-language note above each
+After the mid-term feedback, links inside each tab now switch to the tab behind a number: "How we measured these
+numbers" under the result, "Why real recordings land in the wrong cloud" next to the clip map, and links back from each tab. Every tab now has a short plain-language note above each
 chart and a "What do these words mean?" box for terms like Macro-F1 and PCA.
 
 The app has two parts: a **FastAPI server** (`server/`) that holds the trained model and does all the audio work, and a
@@ -46,7 +45,7 @@ server/                  FastAPI model server
   model/bundle.joblib    the trained model plus everything the app reports about it
   requirements.txt
 client/                  Streamlit client
-  app.py                 the four pages and the menu
+  app.py                 the four tabs and the links between them
   api.py                 calls to the server, with readable error messages
   charts.py              the Altair charts
   content.py             wording: what each defect sounds like and how to fix it

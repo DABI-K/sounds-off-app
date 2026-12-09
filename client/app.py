@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import api  # noqa: E402
@@ -82,18 +83,26 @@ if info is None:
 m = info["metrics"]
 
 
-def header(subtitle: str) -> None:
-    st.title("Something Sounds Off")
-    st.markdown(f"#### {subtitle}")
+TABS = {"check": "🎧 Check a recording", "how": "📊 How well it works", "fail": "⚠️ Where it fails",
+        "about": "ℹ️ About"}
+
+
+def go(tab: str) -> None:
+    st.session_state["tab"] = TABS[tab]
+    st.session_state["scroll_top"] = True
+
+
+def link(label: str, tab: str, icon: str) -> None:
+    """A text link that opens another tab (the professor's mid-term note: let a number lead to the view behind it)."""
+    st.button(f"{label} →", icon=icon, type="tertiary", on_click=go, args=(tab,), key=f"go-{tab}-{label}")
 
 
 # ===================================================================================================
 def page_check() -> None:
-    header("Find out what is wrong with a voice recording, and how much to trust the answer.")
     st.markdown("Record a few seconds, upload a sound file from your phone or computer, or try an example. The app "
                 "names the most likely problem (clean, wind, hum, clipping or background noise), shows you what it "
                 "heard, and suggests a fix.")
-    st.page_link(P_ABOUT, label="First time here? Read what the app is for and how it works", icon="ℹ️")
+    link("First time here? Read what the app is for and how it works", "about", "ℹ️")
 
     how = st.radio("Input", ["Upload a file", "Record in the browser", "Try an example"], horizontal=True,
                    label_visibility="collapsed")
@@ -150,7 +159,7 @@ def page_check() -> None:
             st.markdown(f"**What to do:** listen to it first. If you hear it too: {FIX[p][0].lower() + FIX[p][1:]}")
         if r["note"]:
             st.warning(r["note"], icon="⚠️")
-            st.page_link(P_FAIL, label="See real recordings the model got wrong", icon="⚠️")
+            link("See real recordings the model got wrong", "fail", "⚠️")
     with right:
         st.markdown("#### How sure is it?")
         c1, c2, c3 = st.columns(3)
@@ -165,7 +174,7 @@ def page_check() -> None:
                    f"were right on our {m['real_n']} real recordings. **Real: '{p}':** how often a '{p}' answer was "
                    "right there. The model learned only from synthetic defects, so go by the lower of the two real "
                    "numbers.")
-        st.page_link(P_HOW, label="How we measured these numbers", icon="📊")
+        link("How we measured these numbers", "how", "📊")
 
     st.markdown("#### How the model split its vote")
     st.markdown("The model gives every kind of problem a probability, and the five add up to 100%. One tall bar means "
@@ -195,14 +204,13 @@ def page_check() -> None:
                  "synthetic training clips; outlined shapes are real recordings (circle: model right, cross: "
                  "model wrong). The black diamond is your clip. A clip far from every cloud is unlike anything "
                  "the model trained on, so trust the answer less.")
-        st.page_link(P_FAIL, label="Why real recordings land in the wrong cloud", icon="⚠️")
+        link("Why real recordings land in the wrong cloud", "fail", "⚠️")
     terms("confidence", "synthetic", "spectrogram", "features", "pca")
     st.caption(f"Model {r['model_version']}, answered in {r['latency_ms']:.0f} ms.")
 
 
 # ===================================================================================================
 def page_how() -> None:
-    header("How well it works")
     st.markdown("The model learned from **synthetic** defects: clean speech with wind, hum, clipping or noise added "
                 f"by a script. Then we tested it on **{m['real_n']} real phone recordings** it had never heard, each "
                 "labelled by two people listening separately. This page shows how it did on each, and whether you can "
@@ -257,7 +265,7 @@ def page_how() -> None:
         describe("Bars show, for each confidence band, how often the model was right on real recordings, with the "
                  "number of clips. The dashed diagonal is where confidence would equal accuracy; bars below it mean "
                  "the model is overconfident.")
-    st.page_link(P_FAIL, label="Listen to the mistakes behind these numbers", icon="⚠️")
+    link("Listen to the mistakes behind these numbers", "fail", "⚠️")
 
     st.markdown("#### Per class, on real recordings")
     st.markdown("'Found' asks how many of the real problems it caught. 'Right when it says so' asks how many of its "
@@ -272,12 +280,11 @@ def page_how() -> None:
     describe(f"Bars for the {len(info['importance'])} audio features whose shuffling hurts the real-world score most "
              f"(permutation importance). The top one is {info['importance'][0]['feature']}.")
     terms("synthetic", "macro_f1", "interval", "confusion", "reliability", "precision", "recall", "importance")
-    st.page_link(P_CHECK, label="Try it on your own recording", icon="🎧")
+    link("Try it on your own recording", "check", "🎧")
 
 
 # ===================================================================================================
 def page_fail() -> None:
-    header("Where it fails")
     st.markdown("These are the real recordings the model got wrong, most confident mistakes first. They show where "
                 "training on synthetic defects falls short: real wind, hum and noise do not sound exactly like the "
                 "versions a script adds, and phones clean up some problems before the model ever hears them.")
@@ -300,17 +307,16 @@ def page_fail() -> None:
             row = next(f for f in playable if f["id"] == pick)
             st.audio((REAL_AUDIO / row["file"]).read_bytes())
             st.caption(f"Really {LABEL[row['true']]}; the model said {LABEL[row['predicted']]} at {row['confidence']:.0%}.")
-    st.page_link(P_HOW, label="See how often each answer is right", icon="📊")
+    link("See how often each answer is right", "how", "📊")
     st.markdown("#### Limits")
     for line in info["limits"]:
         st.markdown(f"- {line}")
     terms("synthetic", "confidence")
-    st.page_link(P_CHECK, label="Check your own recording", icon="🎧")
+    link("Check your own recording", "check", "🎧")
 
 
 # ===================================================================================================
 def page_about() -> None:
-    header("About this app")
     st.markdown(f"""
 **What it is for.** Podcasters, video editors and anyone recording voice run into four common problems. Each needs a
 different fix, so knowing *which* one a recording has saves listening time.
@@ -331,14 +337,25 @@ script; real test recordings made by the two of us on our phones.
 **Built by** Eungdap Kim and teammate, for DATS 6401 (Visualization of Complex Data) and CSCI 6364 (Machine Learning)
 at George Washington University, Fall 2026.
 """)
-    st.page_link(P_CHECK, label="Check a recording now", icon="🎧")
+    link("Check a recording now", "check", "🎧")
     st.markdown("#### Words used in this app")
     for name, meaning in TERMS.values():
         st.markdown(f"**{name}.** {meaning}")
 
 
-P_CHECK = st.Page(page_check, title="Check a recording", icon="🎧", url_path="check", default=True)
-P_HOW = st.Page(page_how, title="How well it works", icon="📊", url_path="how-well")
-P_FAIL = st.Page(page_fail, title="Where it fails", icon="⚠️", url_path="failures")
-P_ABOUT = st.Page(page_about, title="About", icon="ℹ️", url_path="about")
-st.navigation([P_CHECK, P_HOW, P_FAIL, P_ABOUT], position="top").run()
+st.title("Something Sounds Off")
+st.markdown("#### Find out what is wrong with a voice recording, and how much to trust the answer.")
+tab_check, tab_how, tab_fail, tab_about = st.tabs(list(TABS.values()), key="tab", on_change="rerun")
+with tab_check:
+    page_check()
+with tab_how:
+    page_how()
+with tab_fail:
+    page_fail()
+with tab_about:
+    page_about()
+if st.session_state.pop("scroll_top", False):
+    # After a link switches tabs, jump back to the tab bar so the new tab is read from its start.
+    components.html("<script>const d = window.parent.document; "
+                    "(d.querySelector('[data-testid=stMain]') || d.scrollingElement).scrollTo(0, 0);</script>",
+                    height=0)
